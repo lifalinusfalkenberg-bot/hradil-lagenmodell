@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soziales Lagenmodell nach Hradil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-glow"></div>
+
+    <nav class="site-nav">
+        <div class="nav-brand">Soziales Lagenmodell</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-mode="simple">📊 Lagenmatrix</a>
+            <a href="#" class="nav-link" data-mode="detail">📖 Lernzusammenfassung</a>
+            <a href="#" class="nav-link" data-mode="methodik">📑 Methodik</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Soziales Lagenmodell</h1>
+        <p>Hradils Lagenmodell kombiniert vertikale (Berufsstatus) und horizontale Dimensionen (Geschlecht, Alter,
+            Region) zu einem differenzierten Bild sozialer Ungleichheit.</p>
+    </header>
+
+    <!-- ════════════════════════════════════════════════════
+     SIMPLE MODE
+     ════════════════════════════════════════════════════ -->
+    <div class="mode-content active" id="mode-simple">
+
+        <!-- View Tabs -->
+        <div class="view-tabs">
+            <button class="view-tab active" data-view="matrix">📊 Matrix (32 Lagen)</button>
+            <button class="view-tab" data-view="bubble">📈 Streudiagramm</button>
+        </div>
+
+        <!-- ── MATRIX VIEW ── -->
+        <div class="view-panel active" id="view-matrix">
+
+            <!-- Dimension Selector -->
+            <div class="dim-selector">
+                <button class="dim-btn" data-dim="none"><span class="dot"></span>Übersicht</button>
+                <button class="dim-btn active" data-dim="entgelt"><span class="dot"
+                        style="background:#10b981"></span>Entgelt</button>
+                <button class="dim-btn" data-dim="zufr"><span class="dot"
+                        style="background:#6c63ff"></span>Zufriedenheit</button>
+                <button class="dim-btn" data-dim="gesund"><span class="dot"
+                        style="background:#f59e0b"></span>Gesundheit</button>
+            </div>
+            <div class="dim-description" id="dimDesc">🟢 Medianentgelt brutto/Monat (BA f. Arbeit 2024)</div>
+
+            <!-- Legend -->
+            <div class="legend hidden" id="legend">
+                <span>niedrig</span>
+                <div class="legend-bar" id="legendBar"></div>
+                <span>hoch</span>
+            </div>
+
+            <!-- Matrix -->
+            <div class="matrix-wrapper">
+                <div class="matrix" id="matrix"></div>
+            </div>
+        </div>
+
+        <!-- ── BUBBLE VIEW ── -->
+        <div class="view-panel" id="view-bubble">
+            <div style="text-align:center;padding:8px 20px 4px;font-size:11px;color:#8a8faa">
+                X = Medianentgelt (BA 2024) · Y = Lebenszufriedenheit (IW Trends 4/2025) · Größe =
+                Gesundheitszufriedenheit (DIW/SOEP 34/2024)
+            </div>
+            <!-- Beruf color legend -->
+            <div class="bubble-color-legend">
+                <div class="bcl-item">
+                    <div class="bcl-dot" style="background:#6c63ff"></div> Leit.Ang./Selbst.
+                </div>
+                <div class="bcl-item">
+                    <div class="bcl-dot" style="background:#3b82f6"></div> Qual.Ang./Beamte
+                </div>
+                <div class="bcl-item">
+                    <div class="bcl-dot" style="background:#10b981"></div> Facharb./einf.Ang.
+                </div>
+                <div class="bcl-item">
+                    <div class="bcl-dot" style="background:#f59e0b"></div> Un-/Angelernte
+                </div>
+            </div>
+            <div class="chart-container">
+                <div class="chart-wrapper">
+                    <canvas id="bubbleCanvas" width="860" height="420"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights & Schlussfolgerungen -->
+        <div class="section">
+            <div class="card">
+                <h2>📊 Deskriptive Analyse & Schlussfolgerungen</h2>
+                <ul class="insights-list">
+                    <li><span class="ii">📊</span>
+                        <div><strong>Intra-Berufsgruppen-Streuung:</strong> Die Daten belegen eine signifikante
+                            Dispersion der
+                            Lebensbedingungen innerhalb identischer Anforderungsniveaus. Horizontale
+                            Ungleichheitsfaktoren wie
+                            Geschlecht (GPG −16%) und Region (Ost-West −17,4%) führen zu einer erheblichen
+                            Statusinkonsistenz.</div>
+                    </li>
+                    <li><span class="ii">😊</span>
+                        <div><strong>Nicht-lineare Korrelation:</strong> Die Lebenszufriedenheit korreliert positiv mit
+                            dem
+                            Einkommen, erreicht jedoch laut IW Trends (8,59) ein Plateau bei ca. 3.500–4.000 € netto.
+                            Höhere
+                            Einkommen zeigen im Querschnitt eine marginal sinkende Grenzzufriedenheit.</div>
+                    </li>
+                    <li><span class="ii">❤️</span>
+                        <div><strong>Sozialer Gradient der Gesundheit:</strong> Ein signifikanter Gradient (6,7 bis 7,3
+                            Pkt.)
+                            bestätigt den Zusammenhang zwischen sozioökonomischem Status und subjektivem Wohlbefinden.
+                            Frauen
+                            erfahren durch den Geschlechtereffekt (−0,3 Pkt.) eine zusätzliche kumulative Belastung.
+                        </div>
+                    </li>
+                    <li><span class="ii">⚠️</span>
+                        <div><strong>Intersektionale Benachteiligung:</strong> Das Modell visualisiert die Kumulation
+                            von
+                            Nachteilen (Intersektionalität). Die soziale Lage „Helfer + weiblich + Ost" markiert den
+                            statistischen
+                            Tiefpunkt in allen drei Wohlfahrtsdimensionen.</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div> <!-- End mode-simple -->
+
+    <!-- 📑 Methodik -->
+    <div class="mode-content" id="mode-methodik">
+        <div class="section">
+            <div class="card">
+                <h2>📑 Methodischer Exkurs & Bibliografie</h2>
+                <p style="font-size: 13px; line-height: 1.6;">
+                    Dieses Modell dient der didaktischen Aufarbeitung des Hradil'schen Lagen-Konzepts unter Verwendung
+                    aktueller empirischer Datensätze (Datenstand 2021–2026).
+                </p>
+                <h3 style="margin-top:16px;">Daten-Mapping & Validierung</h3>
+                <p style="font-size: 12px; color: var(--text-dim); line-height: 1.5;">
+                    Da die berücksichtigten Studien (SOEP, IW-Trends) Einkommensgruppen oft nach
+                    Netto-Haushaltseinkommen
+                    kategorisieren, wurde für die Verknüpfung mit den Brutto-Medianentgelten der BA ein standardisiertes
+                    Steuer-Transfer-Äquivalent (Alleinstehend, Steuerklasse I) als Vergleichsbasis gewählt. Nur
+                    Dimensionen
+                    mit statistisch gesicherten und publizierten Effekten wurden als Modifikatoren in die Berechnung
+                    aufgenommen. Berücksichtigt wurden dabei primär Dimensionen, die Hradil als "sekundäre
+                    Wohlfahrtsdimensionen"
+                    bezeichnet (Gesundheit, Lebenszufriedenheit).
+                </p>
+
+                <h3 style="margin-top:16px;">Quellenverzeichnis</h3>
+                <ol style="font-size: 11px; color: var(--text-dim); line-height: 1.6; padding-left: 20px;">
+                    <li><strong>Statistisches Bundesamt (Destatis) 2024:</strong> Gender Pay Gap – Verdienstunterschiede
+                        zwischen Frauen und Männern.</li>
+                    <li><strong>Bundesagentur für Arbeit (BA) 2024:</strong> Entgeltstatistik nach Anforderungsniveau
+                        und Entgeltatlas Deutschland.</li>
+                    <li><strong>Institut der deutschen Wirtschaft (IW Köln) 2026:</strong> Lebenszufriedenheit in
+                        Deutschland (Potthoff, J. / Gabel, R.), IW-Trends 4/2025.</li>
+                    <li><strong>Deutsches Institut für Wirtschaftsforschung (DIW Berlin) 2024:</strong> Zufriedenheit
+                        mit Einkommen, Arbeit und Gesundheit. DIW Wochenbericht 34/2024.</li>
+                    <li><strong>SKL Glücksatlas 2024:</strong> Regionale Lebenszufriedenheit in Deutschland.</li>
+                </ol>
+            </div>
+        </div>
+    </div> <!-- End mode-methodik -->
+
+    <!-- 📖 Lernzusammenfassung (Detailed Mode) -->
+    <div class="mode-content" id="mode-detail">
+
+        <!-- a) Entstehung -->
+        <div class="section">
+            <div class="card">
+                <button class="accordion-toggle open"><span>📜 a) Entstehung, historischer Kontext und
+                        Begründer</span><span class="arrow">▶</span></button>
+                <div class="accordion-body open">
+                    <p><strong>Begründer:</strong> <span class="term">Stefan Hradil</span> (*1946, Frankenthal) –
+                        profilierter deutscher Soziologe und Sozialstrukturforscher.</p>
+                    <p><strong>Historischer Kontext (1980er Jahre):</strong> In der Nachkriegszeit erlebte
+                        Deutschland
+                        einen enormen Wohlstandsschub (<span class="term">„Fahrstuhleffekt"</span> nach Ulrich
+                        Beck),
+                        die Bildungsexpansion und eine Pluralisierung der Lebensstile.</p>
+                    <p><strong>Entstehungsgrund:</strong> Die alten Modelle (wie das „Häuschen“ oder die „Zwiebel“)
+                        konnten die moderne Welt nicht mehr erklären. Sie dachten: Wer viel lernt, verdient auch viel.
+                        Hradil merkte aber, dass das oft nicht mehr stimmt – zum Beispiel bei Taxifahrern mit
+                        Doktortitel oder Rentnern, die zwar wenig Einkommen, aber ein abbezahltes Haus haben. Sein
+                        Modell sollte diese feinen Unterschiede sichtbar machen.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- b) Begriffe -->
+        <div class="section">
+            <div class="card">
+                <button class="accordion-toggle open"><span>📚 b) Wichtige Begriffe und Definitionen</span><span
+                        class="arrow">▶</span></button>
+                <div class="accordion-body open">
+                    <h3>Soziale Lage</h3>
+                    <p>Was hat eine Gruppe von Menschen zur Verfügung? (Einkommen, Beruf, Wohnort). Diese äußeren
+                        Bedingungen bestimmen, wie gut man seine Bedürfnisse erfüllen kann.</p>
+                    <h3>Lebenslage</h3>
+                    <p>Wie sieht der Alltag eines Menschen wirklich aus? Es ist die Gesamtrechnung aller Vor- und
+                        Nachteile (z.B. hohes Gehalt, aber keine Freizeit).</p>
+                    <h3>Status-Mix (Widersprüche)</h3>
+                    <p>Wenn die verschiedenen Lebensbereiche nicht zusammenpassen. Beispiel: Ein Künstler hat viel
+                        Ansehen (hoher Status), aber sehr wenig Geld (niedriger Status).</p>
+                    <h3>Fließende Grenzen</h3>
+                    <p>Soziale Gruppen sind heute nicht mehr starr voneinander getrennt, sondern vermischen sich.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- c) Kriterien -->
+        <div class="section">
+            <div class="card">
+                <button class="accordion-toggle open"><span>📐 c) Kriterien zur Abgrenzung</span><span
+                        class="arrow">▶</span></button>
+                <div class="accordion-body open">
+                    <h3 style="color:var(--accent-1)">1. Vertikale Dimensionen (Hierarchie / Status)</h3>
+                    <ul>
+                        <li><strong>Bildung/Qualifikation:</strong> Formale Schul- und Berufsabschlüsse.</li>
+                        <li><strong>Berufliche Position:</strong> Status im Erwerbssystem.</li>
+                        <li><strong>Materieller Wohlstand:</strong> Verfügbares Haushaltsnettoeinkommen und
+                            Vermögen.
+                        </li>
+                        <li><strong>Macht und Prestige:</strong> Einflusschancen und soziales Ansehen.</li>
+                    </ul>
+                    <h3 style="color:var(--accent-2)">2. Horizontale Dimensionen (Differenzierung)</h3>
+                    <ul>
+                        <li><strong>Geschlecht:</strong> Lohnunterschiede (Gender Pay Gap) und Verteilung von
+                            Care-Arbeit.</li>
+                        <li><strong>Alter / Lebensphase:</strong> Spezifische Risiken (Jugendarbeitslosigkeit vs.
+                            Altersarmut).</li>
+                        <li><strong>Region:</strong> Gefälle zwischen West/Ost oder Stadt/Land.</li>
+                        <li><strong>Haushaltsform:</strong> Single, Familie, Alleinerziehend (beeinflusst
+                            finanzielle
+                            Belastung).</li>
+                        <li><strong>Nationalität / Migration:</strong> Diskriminierungsrisiken und rechtlicher
+                            Status.
+                        </li>
+                    </ul>
+                    <h3 style="color:var(--accent-4)">3. Sekundäre Dimensionen</h3>
+                    <p>Wohn- und Lebensumfeld, gesundheitliche Versorgung, soziale Sicherung und
+                        Freizeitbedingungen.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- d) Besonderheiten -->
+        <div class="section">
+            <div class="card">
+                <button class="accordion-toggle"><span>⚙️ d) Besonderheiten des Aufbaus</span><span
+                        class="arrow">▶</span></button>
+                <div class="accordion-body">
+                    <ul>
+                        <li><strong>Multidimensionalität:</strong> Verzichtet auf eine strikte Rangordnung wie bei
+                            Treppenstufen. Kombiniert vertikale und horizontale Aspekte zu einem differenzierten
+                            Raster.
+                        </li>
+                        <li><strong>Integration der Nicht-Erwerbstätigen:</strong> Im Gegensatz zu alten Modellen
+                            bezieht Hradils Modell Rentner, Studierende, Arbeitslose und Hausfrauen als
+                            eigenständige
+                            Akteure mit spezifischen Problemlagen ein.</li>
+                        <li><strong>Vielfalt der Lagen:</strong> Theoretisch ergeben sich aus der Matrixkombination
+                            bis
+                            zu 64 (bzw. in vereinfachten Versionen 32) unterschiedliche soziale Lagen.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- e) Vor- und Nachteile -->
+        <div class="section">
+            <div class="card">
+                <button class="accordion-toggle"><span>⚖️ e) Vor- und Nachteile</span><span
+                        class="arrow">▶</span></button>
+                <div class="accordion-body">
+                    <h3 class="pro" style="color:var(--accent-2)">✅ Vorteile</h3>
+                    <ul>
+                        <li><strong>Hohe Realitätsnähe:</strong> Erklärt, warum zwei Angestellte mit gleichem Gehalt
+                            völlig unterschiedliche Lebenschancen haben (Wohnort, Kinderzahl, Geschlecht).</li>
+                        <li><strong>Erfassung moderner Lebensrealitäten:</strong> Statusinkonsistenz (z.B. der
+                            Taxifahrer mit Doktortitel), Risiken von Alleinerziehenden und Rentnern werden
+                            abgebildet.
+                        </li>
+                        <li><strong>Flexibilität und Dynamik:</strong> Neue Ungleichheiten wie digitale
+                            Medienkompetenz
+                            oder ökologische Betroffenheit lassen sich integrieren.</li>
+                        <li><strong>Fundament für Politikberatung:</strong> Zentrale Grundlage für
+                            Sozialberichterstattungen (z.B. Armutsberichte).</li>
+                    </ul>
+                    <h3 class="con" style="color:var(--accent-3)">❌ Nachteile</h3>
+                    <ul>
+                        <li><strong>Hohe Komplexität:</strong> Mit bis zu 64 Lagen geht die optische Klarheit
+                            klassischer Modelle (Bolte-Zwiebel, Dahrendorf-Haus) verloren.</li>
+                        <li><strong>Methodische Messprobleme:</strong> „Weiche" Faktoren (Freizeitqualität,
+                            Wohnumfeld)
+                            sind statistisch schwer exakt messbar.</li>
+                        <li><strong>Deskriptiv statt erklärend:</strong> Beschreibt Zustände, erklärt aber nicht,
+                            <em>warum</em> Ungleichheiten entstehen (fehlender Fokus auf Ausbeutungsmechanismen).
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- f) Aktualität -->
+        <div class="section">
+            <div class="card">
+                <button class="accordion-toggle"><span>🔮 f) Beurteilung der Aktualität</span><span
+                        class="arrow">▶</span></button>
+                <div class="accordion-body">
+                    <ul>
+                        <li><strong>Die „verunsicherte Mitte“:</strong> Aktuelle Krisen (Inflation, Energiepreise)
+                            treffen auch Menschen mit mittlerem Gehalt. Das Modell zeigt, wer trotz Job Abstiegsängste
+                            hat.</li>
+                        <li><strong>Neue Armutsrisiken:</strong> Es geht nicht mehr nur um Arbeitslosigkeit. Heute sind
+                            Alleinerziehende oder Menschen in teuren Großstädten besonders gefährdet, auch wenn sie
+                            arbeiten.</li>
+                        <li><strong>Migration & Wohnungsmarkt:</strong> Das Modell hilft zu verstehen, warum Menschen
+                            mit Zuwanderungsgeschichte oft schwerer an guten Wohnraum kommen (räumliche
+                            Benachteiligung).</li>
+                        <li><strong>Einsamkeit & Gesundheit:</strong> Seit der Pandemie sind psychische Gesundheit und
+                            Einsamkeit wichtige Faktoren. Das Modell erlaubt es, diese „weichen“ Themen mit harten Daten
+                            (wie dem Gehalt) zu verknüpfen.</li>
+                    </ul>
+                    <p><strong>Warum ist das wichtig?</strong> Ein reiner Blick auf das Konto reicht heute nicht mehr
+                        aus. Hradils Modell zeigt der Politik, wo Hilfe wirklich gebraucht wird – zum Beispiel bei der
+                        Gesundheitsförderung oder gegen Einsamkeit im Alter.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- g) Visualisierung Verweis -->
+        <div class="section">
+            <div class="card">
+                <h2>🗺️ g) Konzeptuelle Visualisierung</h2>
+                <p>Die interaktive Visualisierung findest du oben unter <strong>„Lagenmatrix"</strong>. Dort zeigt
+                    die Matrix drei empirisch kalibrierte Ergebnis-Dimensionen (Entgelt, Zufriedenheit, Gesundheit)
+                    für jede der 32 sozialen Lagen.</p>
+            </div>
+        </div>
+    </div> <!-- End mode-detail -->
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">✕</button>
+            <h2 id="modalTitle"></h2>
+            <div class="tags" id="modalTags"></div>
+            <div id="modalBars"></div>
+            <div class="interp" id="modalInterp"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div style="max-width:900px;margin:0 auto;text-align:left">
+            <strong>📚 Datenquellen – 3 empirisch kalibrierte Dimensionen</strong>
+            <div
+                style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:8px;font-size:10px;line-height:1.6;opacity:.85">
+                <div>
+                    <strong style="color:#10b981">▸ 1. Medianentgelt</strong><br>
+                    Bundesagentur f. Arbeit: <em>Entgeltstatistik 2024</em> – Medianentgelt VZ brutto/Monat nach
+                    Anforderungsniveau. Modifikatoren: Gender Pay Gap −16% (Destatis 2024), Ost-West −17,4%
+                    (Destatis
+                    2024), Erfahrungsprämie +12% (BA Entgeltatlas 2024).
+                </div>
+                <div>
+                    <strong style="color:#6c63ff">▸ 2. Lebenszufriedenheit</strong><br>
+                    IW Trends 4/2025 (Potthoff/Gabel, Jan. 2026): <em>Lebenszufriedenheit nach
+                        Haushaltsnettoeinkommen</em>, Abb. 4. Basiswerte 6,88–8,59 / 10. Modifikator: Ost-West −0,34
+                    Pkt. (SKL Glücksatlas 2024).
+                </div>
+                <div>
+                    <strong style="color:#f59e0b">▸ 3. Gesundheitszufriedenheit</strong><br>
+                    DIW Wochenbericht 34/2024: <em>Zufriedenheit mit Gesundheit nach Einkommensdrittel</em>, SOEP
+                    2021.
+                    Unteres 6,7 · Mittleres 7,0 · Oberes 7,3 / 10. Modifikator: Geschlecht ♀ −0,3 Pkt. (SOEP 2021).
+                </div>
+            </div>
+            <p style="margin:8px 0 0;font-size:10px;opacity:.7">⚠️ Die Basiswerte pro Berufsstatus werden über ein
+                Brutto→Netto-Mapping den jeweiligen Einkommensgruppen zugeordnet. Nur Modifikatoren mit exakt
+                publizierten Einzelwerten sind implementiert. Theorie: Stefan Hradil, <em>Sozialstrukturanalyse in
+                    einer
+                    fortgeschrittenen Gesellschaft</em> (1987).</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
